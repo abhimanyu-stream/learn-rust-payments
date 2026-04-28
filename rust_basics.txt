@@ -1,0 +1,230 @@
+Rust Programming Basics Tutorial
+
+This document provides an introduction to the Rust programming language, covering installation, basic syntax, and core concepts like ownership. Rust is ideal for high-performance and safe systems programming, relevant to roles like Rust LLM Trainer at Turing - USA. This tutorial is designed for beginners to learn Rust from scratch with detailed explanations and practical exercises.
+
+1. Getting Started with Rust
+
+   What is Rust?
+   - Rust is a modern systems programming language focused on performance, reliability, and memory safety. It prevents common bugs like null pointer dereferences and data races through its unique ownership model, making it ideal for applications where safety and speed are critical, such as in AI and machine learning systems.
+
+   Installing Rust:
+   - Visit https://www.rust-lang.org/tools/install to download and install the Rust toolchain for Windows.
+   - Follow the instructions to install 'rustup', the Rust toolchain manager, which includes 'rustc' (compiler) and 'cargo' (package manager and build tool).
+   - Verify installation with:
+     rustc --version
+     cargo --version
+   - If installed correctly, these commands will display the version numbers of rustc and cargo.
+
+   First Program (Hello, World!):
+   - Create a file 'hello.rs' with:
+     fn main() {
+         println!("Hello, World!");
+     }
+   - Compile and run directly with the compiler:
+     rustc hello.rs
+     ./hello.exe
+   - Or use Cargo (recommended for projects):
+     cargo new hello_world --bin
+     cd hello_world
+     cargo run
+   - Cargo will create a new project, compile, and run it, displaying 'Hello, World!' in the terminal.
+
+   Why Use Cargo?
+   - Cargo simplifies project management by handling dependencies, building, and running your code. It’s the standard tool for Rust development and makes starting new projects easier.
+
+2. Basic Syntax and Concepts
+
+   Variables and Mutability:
+   - Variables are declared using 'let' and are immutable by default, meaning their value cannot be changed once set:
+     let x = 5; // Cannot reassign
+     // x = 10; // This would cause a compile-time error
+   - Use 'mut' for mutable variables that can be changed:
+     let mut y = 10;
+     y = 15; // This is allowed
+     println!("y is now {}", y);
+   - Constants are declared with 'const' and must have a type annotation. They are always immutable and evaluated at compile time:
+     const MAX_VALUE: i32 = 100;
+
+   Data Types:
+   - Rust is a statically typed language, but type inference often allows you to omit type annotations. Common types include:
+     - Integers: i32 (signed 32-bit), i64, u32 (unsigned 32-bit), u64
+     - Floating-point: f32, f64
+     - Boolean: bool (true or false)
+     - Characters: char (single Unicode character, e.g., 'a')
+     - Strings: String (growable, heap-allocated), &str (fixed, string slice)
+   - Example:
+     let number: i32 = 42;
+     let float: f64 = 3.14;
+     let is_active: bool = true;
+     let letter: char = 'A';
+     let text: &str = "Hello";
+     let mutable_text: String = String::from("World");
+
+   Control Flow:
+   - If-Else for conditional logic:
+     if number > 5 {
+         println!("Number is greater than 5");
+     } else if number == 5 {
+         println!("Number is exactly 5");
+     } else {
+         println!("Number is less than 5");
+     }
+   - Loops:
+     - 'while' loop for condition-based repetition:
+       let mut counter = 0;
+       while counter < 3 {
+           println!("Counter: {}", counter);
+           counter += 1;
+       }
+     - 'for' loop for iterating over ranges or collections:
+       for i in 0..3 { // 0 to 2 (exclusive of 3)
+           println!("For loop: {}", i);
+       }
+       for i in 0..=3 { // 0 to 3 (inclusive)
+           println!("Inclusive for loop: {}", i);
+       }
+     - 'loop' for infinite loops with manual break:
+       let mut count = 0;
+       loop {
+           println!("Infinite loop count: {}", count);
+           count += 1;
+           if count >= 3 {
+               break;
+           }
+       }
+
+   Functions:
+   - Declare with 'fn', specify parameters with types, and return type with '->':
+     fn add(a: i32, b: i32) -> i32 {
+         a + b // No semicolon means this is the return value
+     }
+   - Functions without a return type implicitly return '()', the unit type:
+     fn greet() {
+         println!("Hello there!");
+     }
+   - Call functions like this:
+     let sum = add(3, 5);
+     println!("Sum is {}", sum);
+     greet();
+
+3. Ownership and Borrowing
+
+   Ownership Rules:
+   - Ownership is Rust's key feature for memory safety. The rules are:
+     1. Each value in Rust has a single owner (a variable).
+     2. At any time, a value can have either one mutable reference or any number of immutable references, but not both.
+     3. When the owner goes out of scope, the value is dropped (memory is freed).
+   - Example (Move):
+     let s1 = String::from("hello");
+     let s2 = s1; // s1 is moved to s2, s1 is no longer valid
+     println!("s2 = {}", s2);
+     // println!("s1 = {}", s1); // This would cause a compile-time error
+   - Deep copies can be made using 'clone' for types that implement the Clone trait:
+     let s3 = s2.clone();
+     println!("s2 = {}, s3 = {}", s2, s3);
+
+   Borrowing:
+   - Borrowing allows temporary access to a value without taking ownership.
+   - Immutable borrow with '&':
+     fn print_string(s: &String) {
+         println!("String: {}", s);
+     }
+     let text = String::from("Hello");
+     print_string(&text); // Pass a reference
+     println!("Still own text: {}", text); // text is still usable
+   - Mutable borrow with '&mut':
+     fn append_world(s: &mut String) {
+         s.push_str(" World");
+     }
+     let mut mutable_text = String::from("Hello");
+     append_world(&mut mutable_text);
+     println!("Updated text: {}", mutable_text);
+   - Borrowing rules prevent data races by ensuring no other references exist during a mutable borrow.
+
+4. Practical Example - Factorial Calculation
+
+   Calculate factorial with overflow check:
+   fn factorial(n: u64) -> Option<u64> {
+       if n == 0 {
+           return Some(1);
+       }
+       let mut result = 1;
+       for i in 1..=n {
+           match result.checked_mul(i) {
+               Some(val) => result = val,
+               None => return None, // Overflow occurred
+           }
+       }
+       Some(result)
+   }
+
+   fn main() {
+       let number = 5;
+       match factorial(number) {
+           Some(result) => println!("Factorial of {} is {}", number, result),
+           None => println!("Factorial of {} caused an overflow", number),
+       }
+   }
+
+5. Additional Core Concepts
+
+   Error Handling:
+   - Rust uses 'Result' and 'Option' for error handling instead of exceptions.
+   - 'Option' handles cases where a value might not exist:
+     let maybe_value: Option<i32> = Some(42);
+     match maybe_value {
+         Some(v) => println!("Value is {}", v),
+         None => println!("No value"),
+     }
+   - 'Result' handles operations that might fail:
+     fn divide(a: i32, b: i32) -> Result<i32, String> {
+         if b == 0 {
+             Err(String::from("Division by zero"))
+         } else {
+             Ok(a / b)
+         }
+     }
+     match divide(10, 2) {
+         Ok(result) => println!("Result: {}", result),
+         Err(e) => println!("Error: {}", e),
+     }
+
+   Collections:
+   - Common collections include 'Vec' (dynamic array), 'HashMap' (key-value store), and 'HashSet' (unique values).
+   - Example with Vec:
+     let mut numbers: Vec<i32> = vec![1, 2, 3];
+     numbers.push(4);
+     for num in &numbers {
+         println!("Number: {}", num);
+     }
+   - Example with HashMap:
+     use std::collections::HashMap;
+     let mut scores: HashMap<&str, i32> = HashMap::new();
+     scores.insert("Alice", 50);
+     scores.insert("Bob", 75);
+     if let Some(score) = scores.get("Alice") {
+         println!("Alice's score: {}", score);
+     }
+
+6. Exercises for Practice
+
+   Exercise 1: Temperature Converter
+   - Write a program that converts Celsius to Fahrenheit and vice versa. Prompt the user for input (you can simulate input with hardcoded values for now).
+   - Hint: Use functions and basic arithmetic. Formulas are C to F: (C * 9/5) + 32, F to C: (F - 32) * 5/9.
+
+   Exercise 2: FizzBuzz
+   - Implement the classic FizzBuzz problem: Print numbers from 1 to 100. For multiples of 3, print "Fizz", for multiples of 5, print "Buzz", and for multiples of both, print "FizzBuzz".
+   - Hint: Use a for loop and if-else conditions.
+
+   Exercise 3: String Manipulation
+   - Create a program that takes a string and counts the number of vowels (a, e, i, o, u). Use a mutable variable to keep track of the count.
+   - Hint: Iterate over characters in a string slice.
+
+7. Next Steps
+
+   - Practice by writing small programs and solving the exercises above.
+   - Explore Rust's documentation at https://doc.rust-lang.org/ for deeper topics like structs, enums, traits, and generics.
+   - Join the Rust community on forums like Reddit (r/rust) or the official Rust Discord for support and project ideas.
+   - Consider building a small project, such as a command-line tool, to apply what you've learned.
+
+This tutorial covers the basics to get started with Rust. As you progress, you'll discover Rust's power in building safe, concurrent, and high-performance applications, which are essential skills for roles like Rust LLM Trainer at Turing - USA. 
