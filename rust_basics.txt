@@ -5,7 +5,9 @@ This document provides an introduction to the Rust programming language, coverin
 1. Getting Started with Rust
 
    What is Rust?
-   - Rust is a modern systems programming language focused on performance, reliability, and memory safety. It prevents common bugs like null pointer dereferences and data races through its unique ownership model, making it ideal for applications where safety and speed are critical, such as in AI and machine learning systems.
+   - Rust is a modern systems programming language focused on performance, reliability, and memory safety. 
+   It prevents common bugs like null pointer dereferences and data races through its unique ownership model, 
+   making it ideal for applications where safety and speed are critical, such as in AI and machine learning systems.
 
    Installing Rust:
    - Visit https://www.rust-lang.org/tools/install to download and install the Rust toolchain for Windows.
@@ -58,7 +60,12 @@ This document provides an introduction to the Rust programming language, coverin
      let is_active: bool = true;
      let letter: char = 'A';
      let text: &str = "Hello";
-     let mutable_text: String = String::from("World");
+   let mut mutable_text: String = String::from("World");
+mutable_text.push_str("!"); // This works because it's mutable
+
+let immutable_text: String = String::from("Hello");
+// immutable_text.push_str("!"); // This would cause a compile error
+
 
    Control Flow:
    - If-Else for conditional logic:
