@@ -1,21 +1,51 @@
-# Exclude all MP4 video files
-*.mp4
-
-# Rust build artifacts
+# ── Rust build artifacts ──────────────────────────────────────────────────────
 /target/
 **/*.rs.bk
 *.pdb
+*.rmeta
+*.rlib
 
-# Cargo lock file (uncomment if building an application)
-# Cargo.lock
+# Cargo
+Cargo.lock
 
-# IDE files
+# ── Media / large binary files ────────────────────────────────────────────────
+*.mp4
+*.mp3
+*.avi
+*.mov
+*.mkv
+*.wmv
+
+# ── Archives ──────────────────────────────────────────────────────────────────
+*.zip
+*.tar
+*.gz
+*.rar
+*.7z
+
+# ── Documents (keep .md, ignore binary docs) ─────────────────────────────────
+*.pdf
+*.docx
+*.doc
+*.pptx
+*.xlsx
+
+# ── IDE / editor ──────────────────────────────────────────────────────────────
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
+*.iml
+.project
+.classpath
+.settings/
 
-# OS files
+# ── OS ────────────────────────────────────────────────────────────────────────
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# ── Compiled temp executables (from rustc standalone compile) ─────────────────
+*.exe
+*.out
